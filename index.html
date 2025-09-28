@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ScamCheck — Reviews</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+:root{
+  --bg:#06070a; --panel:#0f1720; --muted:#9aa4b2; --brand:#34d399; --glass:rgba(255,255,255,0.03);
+  --max:980px;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--bg);color:#e7eef6;
+  font-family:Inter,Arial,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:
+  radial-gradient(1200px 600px at 10% 20%, rgba(52,211,153,.03), transparent 10%),
+  radial-gradient(900px 400px at 90% 80%, rgba(52,211,153,.02), transparent 10%);
+  filter:contrast(105%); animation:drift 14s linear infinite}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(24px,-14px) scale(1.02)}100%{transform:translate(0,0) scale(1)}}
+.container{max-width:var(--max);margin:24px auto;padding:18px}
+header{display:flex;gap:16px;align-items:center;padding:18px;
+  background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(255,255,255,.01));
+  border-radius:12px;border:1px solid rgba(255,255,255,.03)}
+.logo{width:72px;height:72px;flex:0 0 72px;border-radius:10px;overflow:hidden;background:#071020;
+  display:flex;align-items:center;justify-content:center}
+.logo img{max-width:100%;height:auto}
+.hgroup h1{margin:0;color:var(--brand);font-size:18px}
+.hgroup p{margin:6px 0 0;color:var(--muted);font-size:13px;max-width:640px}
+.controls{margin-left:auto;display:flex;gap:10px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:6px;background:rgba(52,211,153,.12);color:#5df0bf;
+  border:1px solid rgba(52,211,153,.25);padding:4px 10px;border-radius:999px;font-size:12px}
+.pulse{width:8px;height:8px;border-radius:999px;background:#34d399;box-shadow:0 0 0 0 rgba(52,211,153,.8);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.8)}70%{box-shadow:0 0 0 10px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+.btn{background:transparent;border:1px solid rgba(255,255,255,.05);color:var(--muted);padding:6px 10px;border-radius:8px;cursor:pointer;font-size:13px}
+.btn.active{background:var(--brand);color:#041018;border-color:transparent;font-weight:700}
+.description{margin-top:14px;padding:14px;background:var(--glass);border-radius:10px;border:1px solid rgba(255,255,255,.02)}
+.reviews{margin-top:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.01),rgba(255,255,255,.005));
+  padding:14px;border-radius:10px;border:1px solid rgba(255,255,255,.02);box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.stars{color:#FFD24D;font-weight:700;margin-bottom:6px}
+.text{color:#dbe9f0;font-size:14px;line-height:1.35}
+.author{margin-top:8px;color:var(--brand);font-weight:700;font-size:13px}
+form{margin-top:26px;padding:14px;background:var(--panel);border-radius:10px;border:1px solid rgba(255,255,255,.02)}
+input,textarea,select{width:100%;padding:10px;border-radius:8px;border:none;outline:none;background:#071022;color:#e7eef6;margin-top:8px;font-size:14px}
+button{margin-top:10px;background:var(--brand);border:none;padding:10px 12px;border-radius:8px;color:#041018;font-weight:700;cursor:pointer}
+.note{font-size:13px;color:var(--muted);margin-top:8px}
+.small{font-size:12px;color:var(--muted)}
+footer{margin-top:18px;text-align:center;color:var(--muted);font-size:13px}
+@media(max-width:900px){.reviews{grid-template-columns:repeat(2,1fr)}.hgroup h1{font-size:16px}}
+@media(max-width:520px){.reviews{grid-template-columns:1fr}header{flex-direction:column;align-items:flex-start}.logo{width:60px;height:60px}.controls{width:100%;justify-content:space-between}}
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo"><img src="assets/logo.png" alt="Logo"></div>
+      <div class="hgroup">
+        <h1 id="title">ScamCheck — Free Crypto Wallet Scam Checker</h1>
+        <p id="tagline">Protect yourself from crypto scams. Fast wallet & token checks, honeypot detection and contract flags. 5 free checks per day.</p>
+      </div>
+      <div class="controls">
+        <div class="badge"><span class="pulse"></span><span id="risk-label">Risk: Normal</span></div>
+        <div>
+          <button id="btn-en" class="btn active">EN</button>
+          <button id="btn-ru" class="btn">RU</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="description">
+      <h2 id="about-title" style="margin:0 0 6px;color:var(--brand)">About ScamCheck</h2>
+      <p id="about-text" style="margin:0;color:var(--muted)">ScamCheck helps crypto users avoid costly mistakes. Our scanner aggregates on-chain signals to highlight risky wallets, suspicious tokens and problematic contracts. Use the free tier for quick checks or upgrade for deep reports, alerts, and priority support.</p>
+    </div>
+
+    <section style="margin-top:18px">
+      <h2 id="reviews-title" style="margin:0 0 12px;color:var(--brand)">User Reviews</h2>
+      <div id="reviews" class="reviews"></div>
+
+      <form id="review-form" onsubmit="return false;">
+        <h3 id="form-title" style="margin:0;color:var(--brand)">Leave a review</h3>
+        <label class="small" id="label-name">Name / Nick</label>
+        <input id="name" placeholder="e.g. Alex_T or Марина" maxlength="40">
+        <label class="small" id="label-lang">Language</label>
+        <select id="lang"><option value="en">English</option><option value="ru">Русский</option></select>
+        <label class="small" id="label-rating">Rating</label>
+        <select id="rating"><option value="5">⭐⭐⭐⭐⭐</option><option value="4">⭐⭐⭐⭐</option><option value="3">⭐⭐⭐</option></select>
+        <label class="small" id="label-text">Your review</label>
+        <textarea id="text" rows="4" placeholder="Tell others why ScamCheck helped you..."></textarea>
+        <button id="send">Post review</button>
+        <div class="note" id="note-local">Reviews saved locally (in your browser). To make reviews public on a real site, replace storage with server/API later.</div>
+      </form>
+    </section>
+
+    <footer><div class="small"><code></code></div></footer>
+  </div>
+
+<script>
+// ----- CONFIG & DATA -----
+const STORAGE_KEY='scamcheck_reviews_v4'; // новый ключ, чтобы точно засеять отзывы
+function stars(n){return '★'.repeat(n)+'☆'.repeat(5-n);}
+
+const RU = [
+  // Позитивные
+  {author:"Алексей",rating:5,lang:"ru",text:"Проверил кошелёк — сервис мгновенно показал подозрительные входящие. Избежал потерь."},
+  {author:"Марина",rating:5,lang:"ru",text:"Быстро и надёжно. Проверяю адреса перед переводами — стало спокойнее."},
+  {author:"Иван",rating:5,lang:"ru",text:"Нашёл honeypot до покупки токена. ScamCheck реально спас сделку."},
+  {author:"Олена",rating:5,lang:"ru",text:"Новичкам вообще супер: видно риск, возраст кошелька и последние операции."},
+  {author:"Максим",rating:5,lang:"ru",text:"Сканер отметил скам-адрес в истории — вовремя стопнул перевод."},
+  {author:"Наталья",rating:5,lang:"ru",text:"Сайт уберёг от мошенника в Telegram. Очень полезно!"},
+  // Мягкие средние
+  {author:"Дмитрий",rating:4,lang:"ru",text:"Интерфейс простой, иногда не хватает деталей — но предупреждения точные."},
+  {author:"Сергей",rating:4,lang:"ru",text:"Быстрая проверка токенов. Хотелось бы ещё немного больше бесплатных чеков."},
+  {author:"Роман",rating:3,lang:"ru",text:"Иногда загрузка дольше пары секунд, в остальном всё ок."}
+];
+
+const EN = [
+  // Positive
+  {author:"Alex T.",rating:5,lang:"en",text:"ScamCheck flagged a honeypot before I bought — saved my funds."},
+  {author:"John M.",rating:5,lang:"en",text:"Fast checks, trustworthy results. I use it before every trade."},
+  {author:"Sarah J.",rating:5,lang:"en",text:"Clean UI, instant wallet insights. Super helpful."},
+  {author:"Lina",rating:5,lang:"en",text:"Verified a wallet before receiving funds — avoided a scam twice."},
+  {author:"CryptoHunter",rating:5,lang:"en",text:"Premium reports are detailed; API access is a bonus."},
+  {author:"Ethan",rating:5,lang:"en",text:"Quick checks, clear risk labels. A must-have."},
+  {author:"Olivia",rating:5,lang:"en",text:"Great for community mods — quick token & wallet vetting."},
+  {author:"Marcus",rating:5,lang:"en",text:"Simple and effective scanner. Highly recommended."},
+  {author:"Grace",rating:5,lang:"en",text:"Excellent UX and speed. Love the clarity."},
+  {author:"Dmitry B.",rating:5,lang:"en",text:"Tried from Telegram — warnings were spot-on."},
+  // Soft-medium
+  {author:"CryptoWolf",rating:4,lang:"en",text:"Solid tool. Sometimes I wish for deeper details on contracts."},
+  {author:"Mikael",rating:4,lang:"en",text:"Good overall — more free daily checks would be awesome."},
+  {author:"Nate",rating:4,lang:"en",text:"Takes a bit to load at times, but results are reliable."},
+  {author:"Maks",rating:4,lang:"en",text:"Would love Telegram alerts. Product is strong."},
+  {author:"Jade",rating:3,lang:"en",text:"Okay for quick scans. Hoping for extra features soon."}
+];
+
+// ----- I18N -----
+const L = {
+  en:{title:"ScamCheck — Free Crypto Wallet Scam Checker",
+      tagline:"Protect yourself from crypto scams. Fast wallet & token checks, honeypot detection and contract flags. 5 free checks per day.",
+      aboutTitle:"About ScamCheck",
+      aboutText:"ScamCheck helps crypto users avoid costly mistakes. Our scanner aggregates on-chain signals to highlight risky wallets, suspicious tokens and problematic contracts. Use the free tier for quick checks or upgrade for deep reports, alerts, and priority support.",
+      reviewsTitle:"User Reviews", formTitle:"Leave a review", nameLabel:"Name / Nick", langLabel:"Language", ratingLabel:"Rating",
+      textLabel:"Your review", placeholder:"Tell others why ScamCheck helped you...", saveNote:"",
+      postLabel:"Post review", risk:"Risk: Normal"},
+  ru:{title:"ScamCheck — Бесплатный чекер криптокошельков",
+      tagline:"Защити себя от крипто-скамов. Быстрые проверки кошельков и токенов, детектор honeypot и сигналы контрактов. 5 бесплатных проверок в день.",
+      aboutTitle:"О ScamCheck",
+      aboutText:"ScamCheck помогает избегать дорогостоящих ошибок. Скринер агрегирует ончейн-сигналы, чтобы выявлять рисковые кошельки, подозрительные токены и проблемные контракты. Используйте бесплатный тариф для быстрых чеков или премиум — для глубоких отчётов и алертов.",
+      reviewsTitle:"Отзывы пользователей", formTitle:"Оставить отзыв", nameLabel:"Имя / Ник", langLabel:"Язык", ratingLabel:"Рейтинг",
+      textLabel:"Текст отзыва", placeholder:"Расскажите, как ScamCheck помог вам...", saveNote:"",
+      postLabel:"Опубликовать", risk:"Риск: Норма"}
+};
+
+// ----- STORAGE -----
+function loadReviews(){
+  const s = localStorage.getItem(STORAGE_KEY);
+  if(s){ try{ const arr = JSON.parse(s); if(Array.isArray(arr) && arr.length) return arr; }catch(e){} }
+  // seed + мягкая перемешка (перемешаем немного, но оставим читаемость)
+  const seeded = RU.concat(EN);
+  for(let i=0;i<seeded.length;i++){
+    const j = Math.min(seeded.length-1, Math.max(0, i + (Math.random()<0.5? -1:1)));
+    [seeded[i], seeded[j]] = [seeded[j], seeded[i]];
+  }
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(seeded));
+  return seeded;
+}
+function saveReviews(list){ localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); }
+
+// ----- RENDER -----
+let currentLang='en';
+function setLang(lang){
+  currentLang = lang;
+  // toggle UI
+  document.getElementById('btn-en').classList.toggle('active', lang==='en');
+  document.getElementById('btn-ru').classList.toggle('active', lang==='ru');
+  // text
+  const t=L[lang];
+  document.getElementById('title').textContent=t.title;
+  document.getElementById('tagline').textContent=t.tagline;
+  document.getElementById('about-title').textContent=t.aboutTitle;
+  document.getElementById('about-text').textContent=t.aboutText;
+  document.getElementById('reviews-title').textContent=t.reviewsTitle;
+  document.getElementById('form-title').textContent=t.formTitle;
+  document.getElementById('label-name').textContent=t.nameLabel;
+  document.getElementById('label-lang').textContent=t.langLabel;
+  document.getElementById('label-rating').textContent=t.ratingLabel;
+  document.getElementById('label-text').textContent=t.textLabel;
+  document.getElementById('text').placeholder=t.placeholder;
+  document.getElementById('note-local').textContent=t.saveNote;
+  document.getElementById('send').textContent=t.postLabel;
+  document.getElementById('lang').value=lang;
+  document.getElementById('risk-label').textContent=t.risk;
+  render();
+}
+
+function createCard(r){
+  const card=document.createElement('div'); card.className='card';
+  const s=document.createElement('div'); s.className='stars'; s.textContent=stars(r.rating);
+  const txt=document.createElement('div'); txt.className='text'; txt.textContent=r.text;
+  const au=document.createElement('div'); au.className='author'; au.textContent='— '+r.author;
+  card.appendChild(s); card.appendChild(txt); card.appendChild(au);
+  return card;
+}
+
+function render(){
+  const container=document.getElementById('reviews'); container.innerHTML='';
+  const list=loadReviews().filter(r=>r.lang===currentLang);
+  if(!list.length){
+    const empty=document.createElement('div'); empty.className='card';
+    empty.textContent = currentLang==='ru' ? 'Нет отзывов. Будьте первым!' : 'No reviews yet. Be the first!';
+    container.appendChild(empty); return;
+  }
+  // выводим в "перемешку" (чтобы мягкие средние появлялись время от времени)
+  const mixed = list.slice();
+  for(let i=0;i<mixed.length;i++){ const j=Math.floor(Math.random()*mixed.length); [mixed[i],mixed[j]]=[mixed[j],mixed[i]]; }
+  mixed.forEach(r=>container.appendChild(createCard(r)));
+}
+
+// ----- EVENTS -----
+document.getElementById('btn-en').addEventListener('click',()=>setLang('en'));
+document.getElementById('btn-ru').addEventListener('click',()=>setLang('ru'));
+document.getElementById('lang').addEventListener('change', (e)=>setLang(e.target.value));
+document.getElementById('send').addEventListener('click', ()=>{
+  const name=(document.getElementById('name').value.trim()) || (currentLang==='ru'?'Аноним':'Anonymous');
+  const lang=document.getElementById('lang').value || currentLang;
+  const rating=parseInt(document.getElementById('rating').value,10) || 5;
+  const text=document.getElementById('text').value.trim();
+  if(!text){ alert(lang==='ru'?'Напишите короткий отзыв':'Please write a short review'); return; }
+  const all=loadReviews(); all.push({author:name, text, rating, lang, date:new Date().toISOString()});
+  saveReviews(all);
+  document.getElementById('name').value=''; document.getElementById('text').value='';
+  render();
+});
+
+// init
+setLang('en');
+</script>
+</body>
+</html>
